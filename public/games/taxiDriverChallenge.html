@@ -282,10 +282,11 @@
                     // Let's keep cumulative for the level to show "Total Blocks".
                 } else {
                     // Dropoff Complete
-                    const fare = blocksDriven * 2; // $2 per block
+                    const blocks = blocksDriven + 1; // count the block just driven
+                    const fare = blocks * 2; // $2 per block
                     setTotalFare(prev => prev + fare);
                     setGameState('level_complete');
-                    setMessage(`Trip Complete! You drove ${blocksDriven} blocks. Fare: $${fare}.`);
+                    setMessage(`Trip Complete! You drove ${blocks} blocks. Fare: $${fare}.`);
                 }
             };
 
